@@ -591,7 +591,8 @@
     function tryAnchorPanel(el) {
       if (!el) return false;
 
-      const target = document.querySelector('#issue\\.views\\.issue-details\\.issue-layout\\.container-right > div > div:nth-child(2) > div:nth-child(3)');
+      const target = document.querySelector('[data-testid="work-item-layout.layout-sidebar.reorder-section.details"]')
+        || document.querySelector('#issue\\.views\\.issue-details\\.issue-layout\\.container-right > div > div:nth-child(2) > div:nth-child(3)');
       if (target && target.parentElement) {
         target.parentElement.insertBefore(el, target);
         clearFloatingStyles(el);
