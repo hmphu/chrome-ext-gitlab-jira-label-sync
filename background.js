@@ -171,8 +171,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
       }
       try {
         const encoded = encodeURIComponent(projectPath);
-        const res = await gitlabFetch(settings, `projects/${encoded}`);
-        const project = await res.json();
+        const project = await gitlabFetch(settings, `projects/${encoded}`);
         const releaseBranch = project.default_branch || 'main';
         const mrUrl = `https://${host}/${projectPath}/-/merge_requests/new?merge_request[source_branch]=${encodeURIComponent(sourceBranch)}&merge_request[target_branch]=${encodeURIComponent(releaseBranch)}`;
         chrome.tabs.create({ url: mrUrl, active: true });
